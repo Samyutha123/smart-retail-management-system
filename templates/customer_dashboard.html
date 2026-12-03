@@ -1,0 +1,87 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>SMART RETAIL</h1>
+    <p>Customer Dashboard</p>
+</header>
+
+<div class="container">
+
+    <h2>Welcome, {{ name }}!</h2>
+
+    <div class="cards">
+
+        <!-- Search Products -->
+        <div class="card">
+            <h2>Search Products</h2>
+            <p>Find products available in the store.</p>
+
+            <a href="{{ url_for('customer_products') }}" class="btn">
+                Browse Products
+            </a>
+        </div>
+
+        <!-- Product Location -->
+        <div class="card">
+            <h2>Product Location</h2>
+            <p>Find aisle and shelf information.</p>
+
+            <a href="{{ url_for('customer_products') }}" class="btn">
+                Find Location
+            </a>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="card">
+            <h2>Recommendations</h2>
+            <p>Discover suitable related products.</p>
+
+            <a href="{{ url_for('customer_products') }}" class="btn">
+                View Products
+            </a>
+        </div>
+
+        <!-- Availability -->
+        <div class="card">
+            <h2>Availability</h2>
+            <p>Check available product quantities.</p>
+
+            <a href="{{ url_for('customer_products') }}" class="btn">
+                Check Availability
+            </a>
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- Browse and Search Products -->
+    <a href="{{ url_for('customer_products') }}" class="btn">
+        Browse and Search Products
+    </a>
+
+    <br><br>
+
+    <!-- Logout -->
+    <a href="{{ url_for('customer_logout') }}" class="btn">
+        Logout
+    </a>
+
+</div>
+
+</body>
+</html>

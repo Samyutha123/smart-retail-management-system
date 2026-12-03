@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - Smart Retail</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .form-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .current-image {
+            width: 160px;
+            height: 140px;
+            object-fit: contain;
+            display: block;
+            margin: 10px 0;
+            background: #f4f4f4;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SMART RETAIL</h1>
+    <p>Edit Existing Product</p>
+</header>
+
+<div class="container">
+
+    <div class="form-container">
+
+        <h2>Update Product Details</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('edit_product', product_id=product.product_id) }}"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text"
+                       name="product_name"
+                       value="{{ product.product_name }}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Brand</label>
+                <input type="text"
+                       name="brand"
+                       value="{{ product.brand or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Category *</label>
+                <select name="category_id" required>
+                    <option value="">Select Category</option>
+
+                    {% for category in categories %}
+                        <option value="{{ category.category_id }}"
+                            {% if category.category_id == product.category_id %}
+                                selected
+                            {% endif %}>
+                            {{ category.category_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description"
+                          rows="4">{{ product.description or '' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹) *</label>
+                <input type="number"
+                       name="price"
+                       step="0.01"
+                       min="0"
+                       value="{{ product.price }}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Stock Quantity *</label>
+                <input type="number"
+                       name="stock_quantity"
+                       min="0"
+                       value="{{ product.stock_quantity or 0 }}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Aisle Number</label>
+                <input type="text"
+                       name="aisle_number"
+                       value="{{ product.aisle_number or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Shelf Number</label>
+                <input type="text"
+                       name="shelf_number"
+                       value="{{ product.shelf_number or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Shelf Position</label>
+                <input type="text"
+                       name="shelf_position"
+                       value="{{ product.shelf_position or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Current Product Image</label>
+
+                {% if product.image_filename %}
+                    <img class="current-image"
+                         src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
+                         alt="{{ product.product_name }}">
+                {% else %}
+                    <p>No image uploaded yet.</p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label>Upload New Image (Optional)</label>
+                <input type="file"
+                       name="product_image"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <small>
+                    Leave this empty to keep the current image.
+                </small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('owner_products') }}" class="btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

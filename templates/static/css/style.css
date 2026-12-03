@@ -1,0 +1,142 @@
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #333;
+}
+
+/* PRODUCT CONTAINER */
+
+.product-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.product-heading {
+    text-align: center;
+    color: #123c69;
+    margin-bottom: 30px;
+}
+
+/* PRODUCT GRID */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+/* PRODUCT CARD */
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* PRODUCT IMAGE */
+
+.product-image {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    padding: 12px;
+    background: #fff;
+}
+
+/* PRODUCT DETAILS */
+
+.product-details {
+    padding: 18px;
+}
+
+.product-name {
+    font-size: 19px;
+    color: #123c69;
+    margin-bottom: 10px;
+}
+
+.product-brand {
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    color: #16836b;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* AVAILABILITY */
+
+.availability {
+    color: #16836b;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.out-of-stock {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+/* LOCATION */
+
+.product-location {
+    background: #eef4fa;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* BUTTON */
+
+.product-btn {
+    display: block;
+    text-align: center;
+    background: #123c69;
+    color: white;
+    padding: 11px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.product-btn:hover {
+    background: #1e6091;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 140px;
+    }
+
+    .product-details {
+        padding: 12px;
+    }
+}

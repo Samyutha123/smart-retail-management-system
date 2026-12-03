@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Owner Dashboard</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>SMART RETAIL</h1>
+    <p>Sales Owner Dashboard</p>
+</header>
+
+<div class="container">
+
+    <h2>Welcome, {{ name }}!</h2>
+
+
+        
+<div class="card">
+    <h3>Product Management</h3>
+
+    <p>
+        Add new products and view all products
+        available in your retail store.
+    </p>
+
+    <a href="{{ url_for('add_product') }}" class="btn">
+        Add Product
+    </a>
+
+    <a href="{{ url_for('owner_products') }}" class="btn">
+        View Products
+    </a>
+</div>
+
+
+        <div class="card">
+            
+<div class="card">
+
+    <h3>Inventory Management</h3>
+
+    <p>
+        Monitor product quantities, update stock
+        and identify low-stock products.
+    </p>
+
+    <a href="{{ url_for('owner_inventory') }}" class="btn">
+        Manage Inventory
+    </a>
+
+</div>
+
+
+        <div class="card">
+            <h3>Categories</h3>
+            <p>Organize products by category.</p>
+            <a href="#" class="btn">Manage Categories</a>
+        </div>
+
+        <div class="card">
+            <h3>Store Locations</h3>
+            <p>Manage aisle and shelf locations.</p>
+            <a href="#" class="btn">Manage Locations</a>
+        </div>
+
+    </div>
+
+    <a href="/owner/logout" class="btn">
+        Logout
+    </a>
+
+</div>
+
+</body>
+</html>

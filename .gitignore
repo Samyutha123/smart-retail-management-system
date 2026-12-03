@@ -1,0 +1,28 @@
+
+# Python virtual environment
+venv/
+env/
+.venv/
+
+# Environment variables and passwords
+.env
+.env.*
+!.env.example
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# VS Code settings
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Testing cache
+.pytest_cache/

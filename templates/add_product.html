@@ -1,0 +1,260 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Product - Smart Retail</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+        }
+
+        header {
+            background-color: #173b65;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .product-form {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .product-form h2 {
+            text-align: center;
+            color: #173b65;
+            margin-bottom: 25px;
+        }
+
+        .product-form input,
+        .product-form textarea,
+        .product-form select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .product-form label {
+            font-weight: bold;
+            display: block;
+        }
+
+        .product-form small {
+            display: block;
+            color: #666;
+            margin-top: -10px;
+            margin-bottom: 18px;
+        }
+
+        .product-form button,
+        .product-form .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #176b45;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 5px 5px 5px 0;
+        }
+
+        .product-form .btn-secondary {
+            background-color: #173b65;
+        }
+
+        .product-form button:hover,
+        .product-form .btn:hover {
+            opacity: 0.85;
+        }
+
+        .flash-message {
+            background-color: #fff3cd;
+            color: #664d03;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .product-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SMART RETAIL</h1>
+    <p>Add New Product</p>
+</header>
+
+<div class="container">
+
+    <div class="product-form">
+
+        <h2>Add Product Details</h2>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- Product Form -->
+        <form method="POST"
+              action="{{ url_for('add_product') }}"
+              enctype="multipart/form-data">
+
+            <label for="product_name">Product Name</label>
+            <input
+                type="text"
+                id="product_name"
+                name="product_name"
+                placeholder="Enter product name"
+                maxlength="150"
+                required
+            >
+
+            <label for="category_id">Category</label>
+            <select id="category_id" name="category_id" required>
+
+                <option value="">Select Category</option>
+
+                {% for category in categories %}
+                    <option value="{{ category.category_id }}">
+                        {{ category.category_name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <label for="brand">Brand</label>
+            <input
+                type="text"
+                id="brand"
+                name="brand"
+                placeholder="Enter brand"
+                maxlength="100"
+            >
+
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Enter product description"
+                rows="4"
+            ></textarea>
+
+            <label for="price">Price (₹)</label>
+            <input
+                type="number"
+                id="price"
+                name="price"
+                placeholder="Enter price"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label for="stock_quantity">Stock Quantity</label>
+            <input
+                type="number"
+                id="stock_quantity"
+                name="stock_quantity"
+                placeholder="Enter available quantity"
+                min="0"
+                required
+            >
+
+            <label for="aisle_number">Aisle Number</label>
+            <input
+                type="text"
+                id="aisle_number"
+                name="aisle_number"
+                placeholder="Example: A03"
+                maxlength="20"
+                required
+            >
+
+            <label for="shelf_number">Shelf Number</label>
+            <input
+                type="text"
+                id="shelf_number"
+                name="shelf_number"
+                placeholder="Example: S02"
+                maxlength="20"
+                required
+            >
+
+            <label for="shelf_position">Shelf Position</label>
+            <input
+                type="text"
+                id="shelf_position"
+                name="shelf_position"
+                placeholder="Example: P04"
+                maxlength="20"
+                required
+            >
+
+            <!-- Product Image Upload -->
+            <label for="product_image">Product Image</label>
+
+            <input
+                type="file"
+                id="product_image"
+                name="product_image"
+                accept=".jpg,.jpeg,.png,.webp"
+            >
+
+            <small>
+                Allowed formats: JPG, JPEG, PNG, WEBP.
+                Maximum size: 3 MB.
+            </small>
+
+            <!-- Buttons -->
+            <button type="submit">
+                Save Product
+            </button>
+
+            <a href="{{ url_for('owner_products') }}"
+               class="btn btn-secondary">
+                View Products
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

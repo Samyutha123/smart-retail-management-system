@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Registration</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Customer Registration</h1>
+    <p>Create your Smart Retail account</p>
+</header>
+
+<div class="container">
+    <div class="card">
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Full Name"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
+
+            <input type="text"
+                   name="phone"
+                   placeholder="Phone Number">
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password (minimum 8 characters)"
+                   minlength="8"
+                   required>
+
+            <button type="submit" class="btn">
+                Register
+            </button>
+
+        </form>
+
+        <p>Already registered?
+            <a href="/customer/login">Login here</a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

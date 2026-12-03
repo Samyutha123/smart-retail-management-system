@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Retail System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #263238;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        nav {
+            background: #0b2948;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            color: #123c69;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #123c69;
+            font-size: 26px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            width: 400px;
+            padding: 35px 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            color: #123c69;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .features {
+            text-align: left;
+            margin: 20px 0;
+            line-height: 2;
+            color: #444;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            margin: 7px;
+            background: #123c69;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e6091;
+        }
+
+        .owner-btn {
+            background: #16836b;
+        }
+
+        .owner-btn:hover {
+            background: #10644f;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            background: #fff2d5;
+            color: #8a5b00;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #0b2948;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .card {
+                width: 100%;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>SMART RETAIL SYSTEM</h1>
+        <p>Smart Shopping Made Easy</p>
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#customer">Customer</a>
+        <a href="#sales-owner">Sales Owner</a>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <h2>Welcome to Smart Retail</h2>
+
+        <p>
+            Find products easily, check product availability,
+            locate items inside the retail store and discover
+            suitable product recommendations.
+        </p>
+
+    </section>
+
+
+    <!-- USER CATEGORY SECTION -->
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Choose Your Login Category
+        </h2>
+
+
+        <div class="cards">
+
+
+            <!-- CUSTOMER SECTION -->
+
+            <div class="card" id="customer">
+
+                <h3>Customer</h3>
+
+                <p>
+                    Welcome to Smart Retail Shopping!
+                    Register or login to explore products
+                    available in our retail store.
+                </p>
+
+                <div class="features">
+
+                    <p>✓ Search Products</p>
+
+                    <p>✓ Check Product Availability</p>
+
+                    <p>✓ Find Aisle and Shelf Location</p>
+
+                    <p>✓ Get Suitable Product Recommendations</p>
+
+                </div>
+
+                <a href="/customer/register" class="btn">
+                    Customer Registration
+                </a>
+
+                <a href="/customer/login" class="btn">
+                    Customer Login
+                </a>
+
+            </div>
+
+
+            <!-- SALES OWNER SECTION -->
+
+            
+<div class="card" id="sales-owner">
+
+    <h3>Sales Owner</h3>
+
+    <p>
+        Manage your retail store efficiently.
+        Add products, update inventory and
+        manage product locations.
+    </p>
+
+    <div class="features">
+
+        <p>✓ Add and Manage Products</p>
+
+        <p>✓ Update Product Stock</p>
+
+        <p>✓ Manage Product Categories</p>
+
+        <p>✓ Update Aisle and Shelf Locations</p>
+
+        <p>✓ Manage Product Recommendations</p>
+
+    </div>
+
+    <a href="/owner/register" class="btn owner-btn">
+        Owner Registration
+    </a>
+
+    <a href="/owner/login" class="btn owner-btn">
+        Owner Login
+    </a>
+
+</div>
+
+
+                <span class="coming-soon">
+                    Coming in the Next Development Step
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Smart Retail System.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Smart Shopping | Smart Management
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

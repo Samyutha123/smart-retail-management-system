@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Products - Smart Retail</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #26364a;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #176b55;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: contain;
+            background: #f7f7f7;
+            border-radius: 6px;
+        }
+
+        .price {
+            color: #176b55;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .location {
+            background: #eef5f2;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .no-image {
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eee;
+            color: #666;
+            border-radius: 6px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #176b55;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Browse Products</h1>
+    <p>Search products and find their location in the store.</p>
+
+    <form method="GET" action="{{ url_for('customer_products') }}"
+          class="search-box">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by product name or brand..."
+            value="{{ search_query }}"
+        >
+
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="products">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.image_filename %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
+                    alt="{{ product.product_name }}"
+                >
+            {% else %}
+                <div class="no-image">No image available</div>
+            {% endif %}
+
+            <h2>{{ product.product_name }}</h2>
+
+            <p><strong>Brand:</strong> {{ product.brand or "Not specified" }}</p>
+
+            <p><strong>Category:</strong>
+                {{ product.category_name or "Uncategorized" }}
+            </p>
+
+            <p class="price">₹{{ "%.2f"|format(product.price) }}</p>
+
+            <p>
+                <strong>Available stock:</strong>
+                {{ product.stock_quantity }}
+            </p>
+
+            <div class="location">
+                <strong>Store Location</strong><br>
+
+                {% if product.aisle_number and product.shelf_number %}
+                    Aisle: {{ product.aisle_number }}<br>
+                    Shelf: {{ product.shelf_number }}<br>
+                    Position: {{ product.shelf_position or "Not specified" }}
+                {% else %}
+                    Location not updated yet.
+                {% endif %}
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No products found. Try another search.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <a class="back-link" href="{{ url_for('customer_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+</body>
+</html>

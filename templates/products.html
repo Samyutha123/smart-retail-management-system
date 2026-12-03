@@ -1,0 +1,241 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            color: #263238;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #123c69;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f4f7fb;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #123c69;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .edit-btn {
+            background: #198754;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 5px;
+            background: #f4f4f4;
+        }
+
+        .no-image {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .actions {
+            min-width: 180px;
+        }
+
+        .message {
+            padding: 10px;
+            background: #e8f5e9;
+            color: #256029;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SMART RETAIL</h1>
+    <p>Product Management</p>
+</header>
+
+<div class="container">
+
+    <h2>All Products</h2>
+
+    <a href="{{ url_for('add_product') }}" class="btn">
+        + Add New Product
+    </a>
+
+    <a href="{{ url_for('owner_dashboard') }}" class="btn">
+        Back to Dashboard
+    </a>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if products %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Brand</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Aisle</th>
+                    <th>Shelf</th>
+                    <th>Position</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>{{ product.product_id }}</td>
+
+                    <!-- Product Image -->
+                    <td>
+                        {% if product.image_filename %}
+                            <img
+                                src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
+                                alt="{{ product.product_name }}"
+                                class="product-image"
+                            >
+                        {% else %}
+                            <span class="no-image">No Image</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ product.product_name }}</td>
+
+                    <td>{{ product.category_name or '-' }}</td>
+
+                    <td>{{ product.brand or '-' }}</td>
+
+                    <td>₹{{ product.price }}</td>
+
+                    <td>{{ product.stock_quantity or 0 }}</td>
+
+                    <td>{{ product.aisle_number or '-' }}</td>
+
+                    <td>{{ product.shelf_number or '-' }}</td>
+
+                    <td>{{ product.shelf_position or '-' }}</td>
+
+                    <!-- Edit and Delete Buttons -->
+                    <td class="actions">
+
+                        <a href="{{ url_for('edit_product', product_id=product.product_id) }}"
+                           class="btn edit-btn">
+                            Edit
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_product', product_id=product.product_id) }}"
+                            onsubmit="return confirm('Are you sure you want to delete this product?');"
+                            style="display: inline;"
+                        >
+
+                            <button type="submit" class="btn delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No products found.</h3>
+            <p>Click Add New Product to register your first product.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

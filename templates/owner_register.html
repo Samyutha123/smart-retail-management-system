@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Owner Registration</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Sales Owner Registration</h1>
+    <p>Create your store management account</p>
+</header>
+
+<div class="container">
+    <div class="card">
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Owner Name"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   minlength="8"
+                   required>
+
+            <button type="submit" class="btn">
+                Register
+            </button>
+
+        </form>
+
+        <p>Already registered?
+            <a href="/owner/login">Login here</a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>
